@@ -16,6 +16,9 @@ Eva Media Oy is a signage and vehicle-wrap company in Mäntsälä, Finland (Uusi
 - [Tietosuojaseloste](https://evamedia.fi/tietosuoja)
 
 ## EVA Studio
+- [EVA Studio – Digital signage -ohjelmisto Suomessa](https://evamedia.fi/digital-signage)
+- [Digitaalinen ruokalista ja menunäyttö | EVA Studio](https://evamedia.fi/digitaalinen-ruokalista)
+- [Infonäyttö yritykselle – näyttöjen hallinta | EVA Studio](https://evamedia.fi/infonaytto)
 - EVA Studio on Eva Median digital signage -palvelu: yrityksen näytöt, ruokalistat, mainokset ja ajastukset yhdestä paikasta.
 - EVA Studio is Eva Media's digital signage platform for business screens, menus, AI ads and scheduling: https://app.evamedia.fi
 

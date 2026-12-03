@@ -38,6 +38,60 @@
       "continue": true
     },
     {
+      "src": "/digital-signage\\.html",
+      "status": 308,
+      "headers": {
+        "Location": "/digital-signage"
+      }
+    },
+    {
+      "src": "/digital-signage/",
+      "status": 308,
+      "headers": {
+        "Location": "/digital-signage"
+      }
+    },
+    {
+      "src": "/digital-signage",
+      "dest": "/digital-signage.html"
+    },
+    {
+      "src": "/digitaalinen-ruokalista\\.html",
+      "status": 308,
+      "headers": {
+        "Location": "/digitaalinen-ruokalista"
+      }
+    },
+    {
+      "src": "/digitaalinen-ruokalista/",
+      "status": 308,
+      "headers": {
+        "Location": "/digitaalinen-ruokalista"
+      }
+    },
+    {
+      "src": "/digitaalinen-ruokalista",
+      "dest": "/digitaalinen-ruokalista.html"
+    },
+    {
+      "src": "/infonaytto\\.html",
+      "status": 308,
+      "headers": {
+        "Location": "/infonaytto"
+      }
+    },
+    {
+      "src": "/infonaytto/",
+      "status": 308,
+      "headers": {
+        "Location": "/infonaytto"
+      }
+    },
+    {
+      "src": "/infonaytto",
+      "dest": "/infonaytto.html"
+    },
+    {
       "handle": "filesystem"
     },
     {
