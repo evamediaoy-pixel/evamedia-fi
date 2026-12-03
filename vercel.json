@@ -107,6 +107,42 @@
       "dest": "/api-packages.js"
     },
     {
+      "src": "/demo\\.html",
+      "status": 308,
+      "headers": {
+        "Location": "/demo"
+      }
+    },
+    {
+      "src": "/demo/",
+      "status": 308,
+      "headers": {
+        "Location": "/demo"
+      }
+    },
+    {
+      "src": "/demo",
+      "dest": "/demo.html"
+    },
+    {
+      "src": "/demo-player\\.html",
+      "status": 308,
+      "headers": {
+        "Location": "/demo-player"
+      }
+    },
+    {
+      "src": "/demo-player/",
+      "status": 308,
+      "headers": {
+        "Location": "/demo-player"
+      }
+    },
+    {
+      "src": "/demo-player",
+      "dest": "/demo-player.html"
+    },
+    {
       "handle": "filesystem"
     },
     {
