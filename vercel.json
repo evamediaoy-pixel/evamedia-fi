@@ -6,6 +6,10 @@
       "use": "@vercel/node"
     },
     {
+      "src": "api-packages.js",
+      "use": "@vercel/node"
+    },
+    {
       "src": "**",
       "use": "@vercel/static"
     }
@@ -90,6 +94,17 @@
     {
       "src": "/infonaytto",
       "dest": "/infonaytto.html"
+    },
+    {
+      "src": "/paketit/",
+      "status": 308,
+      "headers": {
+        "Location": "/paketit"
+      }
+    },
+    {
+      "src": "/paketit",
+      "dest": "/api-packages.js"
     },
     {
       "handle": "filesystem"
