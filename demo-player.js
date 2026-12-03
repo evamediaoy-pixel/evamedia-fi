@@ -3,8 +3,10 @@
   const D=window.EvaDemo,$=id=>document.getElementById(id),session=location.hash.slice(1);
   if(!D.validSession(session)){$('player-code').textContent='—';$('pairing-status').textContent='Avaa demo-Player demon hallintanäkymästä.';return;}
   const current=D.read(session);if(!current){$('pairing-status').textContent='Demoa ei löytynyt. Avaa ensin demon hallintanäkymä.';return;}
+  const embedded=new URLSearchParams(location.search).get('embedded')==='1';
+  document.body.classList.toggle('embedded-player',embedded);
   const random=new Uint32Array(1);crypto.getRandomValues(random);
-  const screen={id:crypto.randomUUID(),code:String(random[0]%900000+100000),paired:false,lastSeen:Date.now(),closed:false};
+  const screen=current.screen&&/^[0-9]{6}$/.test(current.screen.code)&&current.screen.id?{...current.screen,lastSeen:Date.now(),closed:false}:{id:crypto.randomUUID(),code:String(random[0]%900000+100000),paired:false,lastSeen:Date.now(),closed:false};
   let channel;try{channel=new BroadcastChannel('eva-demo-'+session);}catch{}
   let lastPublication=0;
   $('player-code').textContent=screen.code;$('back-to-demo').href='/demo#'+session;
@@ -18,6 +20,6 @@
   channel?.addEventListener('message',receive);window.addEventListener('storage',event=>{if(event.key===D.key(session))receive();});
   $('fullscreen').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{$('player-live-status').textContent='Koko näytön tila ei ole käytettävissä tässä selaimessa.';}});
   document.addEventListener('fullscreenchange',()=>{$('fullscreen').textContent=document.fullscreenElement?'Poistu koko näytöstä':'Koko näyttö';});
-  window.addEventListener('pagehide',()=>pulse(true));window.addEventListener('pageshow',()=>{pulse();receive();});
+  window.addEventListener('pagehide',()=>pulse());window.addEventListener('pageshow',()=>{pulse();receive();});
   pulse();receive();setInterval(()=>{pulse();receive();},3000);
 })();
