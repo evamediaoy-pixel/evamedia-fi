@@ -1,6 +1,112 @@
-<!doctype html><html lang="fi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kokeile EVA Studiota – interaktiivinen demo</title><meta name="description" content="Kokeile EVA Studion näyttöviestintää ilman kirjautumista. Muokkaa esimerkkisisältöä, yhdistä demo-Player ja julkaise oma näyttösi."><link rel="canonical" href="https://evamedia.fi/demo"><link rel="icon" href="/favicon.ico?v=2"><link rel="stylesheet" href="/studio-pages.css?v=4"><link rel="stylesheet" href="/demo.css?v=2"></head><body class="demo-app"><a class="skip" href="#demo-main">Siirry sisältöön</a><header class="demo-header"><a href="/digital-signage" aria-label="EVA Studio"><img src="/studio-assets/eva-studio-dark.svg" alt="EVA Studio" width="1630" height="550"></a><span class="demo-label">Interaktiivinen demo</span><nav aria-label="Päävalikko"><a href="/paketit">Paketit</a><a href="/digital-signage">Takaisin sivustolle</a></nav></header>
-<main id="demo-main" class="demo-shell"><section class="demo-intro"><div><p class="eyebrow">Katso, miten se toimii</p><h1>Oma sisältö. Oma näyttö.</h1><p>Valitse esimerkki, muokkaa sisältöä ja kokeile julkaisua demo-Playeriin.</p></div><a class="button secondary" id="open-player-top" href="#demo-tv">Näytä demo-Player</a></section><div class="demo-steps" aria-label="Demon vaiheet"><span>Valitse sisältö</span><span>Muokkaa ja esikatsele</span><a href="#yhdista-player">Yhdistä demo-Player</a><span>Julkaise</span></div><p class="demo-scope">Demo toimii tässä selaimessa. Demo-Player näkyy alla olevassa TV-kortissa. Luonnos ja julkaisu säilyvät tässä selaimessa. Oikeaa TV:tä tai EVA-tiliä ei yhdistetä tähän kokeiluun.</p>
-<div class="demo-workspace"><section class="live-tv-card" id="demo-tv" aria-labelledby="tv-title"><div class="tv-caption"><div><span class="eyebrow">OMA DEMONÄYTTÖ</span><h2 id="tv-title">Demo-Player</h2></div><button type="button" class="quiet" id="expand-tv" aria-expanded="false">Suurenna</button></div><div class="tv-frame"><iframe id="inline-player" title="Oma demo-Player" allow="autoplay; fullscreen"></iframe></div><div class="tv-foot"><span>Julkaistu sisältö näkyy tässä</span><a href="#yhdista-player">Yhdistä ja julkaise</a></div></section><section class="editor-panel" aria-labelledby="edit-title"><div class="panel-title"><h2 id="edit-title">Suunnittele näyttösi</h2><button class="quiet" id="reset-demo" type="button">Palauta esimerkki</button></div><label>Toimiala<select id="sector"><option value="restaurant">Ravintola</option><option value="cafe">Kahvila</option><option value="salon">Kampaamo</option><option value="retail">Myymälä</option></select></label><div class="field-row"><label>Yrityksen nimi<input id="business" maxlength="60" autocomplete="organization"></label><label>Otsikko<input id="headline" maxlength="80"></label></div><div class="mode-switch" role="group" aria-label="Sisältötyyppi"><button type="button" data-mode="menu" aria-pressed="true">Menu tai hinnasto</button><button type="button" data-mode="campaign" aria-pressed="false">Mainos</button><button type="button" data-mode="media" aria-pressed="false">Oma kuva tai video</button></div>
-<div id="menu-fields"><div class="subheading"><h3>Tuotteet ja palvelut</h3><button class="quiet" type="button" id="add-item">Lisää tuote</button></div><div id="products"></div></div><div id="campaign-fields" hidden><label>Mainoksen teksti<textarea id="campaign-text" maxlength="200" rows="3"></textarea></label><label>Tarjous tai hinta<input id="campaign-price" maxlength="35"></label></div>
-<div class="upload-box"><label class="upload-label">Lisää oma kuva tai video<span class="file-picker-text">Valitse tiedosto</span><input id="media-file" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm"></label><div class="upload-info"><span id="media-name">Ei valittua tiedostoa</span><button class="quiet" id="remove-media" type="button" hidden>Poista tiedosto</button></div><p>Tiedosto pysyy tässä selaimessa. Kuvan enimmäiskoko 8 Mt ja videon 25 Mt.</p></div><details class="appearance"><summary>Ulkoasu ja värit</summary><div class="field-row"><label>Ulkoasu<select id="theme"><option value="clean">Selkeä</option><option value="paper">Lämmin</option><option value="dark">Tumma</option></select></label><label>Näytön suunta<select id="orientation"><option value="landscape">Vaaka</option><option value="portrait">Pysty</option></select></label></div><div class="field-row color-fields"><label>Korostusväri<input id="accent" type="color"></label><label>Taustaväri<input id="background" type="color"></label></div><label>Alatunniste<input id="screen-footer" maxlength="100"></label></details></section>
-<div class="preview-column"><section class="preview-panel" aria-labelledby="preview-title"><div class="panel-title"><h2 id="preview-title">Näin sisältö näkyy näytöllä</h2><span class="draft-label" id="draft-state">Luonnos</span></div><div class="stage-holder"><div id="preview-stage" class="demo-stage"></div></div><p class="preview-help">Esikatselu näyttää luonnoksesi. Demo-Player päivittyy vasta, kun julkaiset.</p></section><section class="connect-panel" id="yhdista-player" aria-labelledby="connect-title"><div class="panel-title"><h2 id="connect-title">Yhdistä demo-Player</h2><span id="player-status" class="connection-status">Ei yhdistetty</span></div><p>Kirjoita yläreunan TV-kortissa näkyvä koodi. Yhdistä kerran ja julkaise sisältösi samalle näytölle.</p><a id="open-player" class="button secondary" href="#demo-tv">Näytä demo-Player</a><form id="pair-form"><label>Demo-Playerin koodi<input id="pair-code" inputmode="numeric" autocomplete="off" pattern="[0-9]{6}" maxlength="6" placeholder="000000" required></label><button class="button secondary" type="submit">Yhdistä</button></form><button class="button primary publish-button" id="publish" type="button">Julkaise demo-Playeriin</button><p class="publish-time" id="publish-time">Sisältöä ei ole vielä julkaistu.</p><p id="demo-message" class="demo-message" role="status" aria-live="polite"></p></section></div></div><section class="demo-end"><h2>Tältä näyttöviestinnän hallinta voi tuntua.</h2><p>Oikealla EVA-tilillä yhdistät yrityksesi näytöt ja käytät palvelupakettiisi kuuluvia ominaisuuksia. Tässä demossa kokeilet sisältöä ja julkaisua omassa selaimessasi.</p><div class="actions"><a class="button primary" href="/paketit">Tutustu paketteihin</a><a class="button secondary" href="mailto:info@evamedia.fi?subject=EVA%20Studio%20-%20esittely">Pyydä esittely</a></div></section></main><script src="/demo-core.js?v=1"></script><script src="/demo.js?v=2"></script></body></html>
+<!DOCTYPE html>
+<html lang="fi"><head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Kokeile EVA Studiota – interaktiivinen demo</title>
+<meta name="description" content="Kokeile EVA Studiota ilman kirjautumista: muuta hintoja, luo mainos tekoälyllä, ajasta ruokalistat ja ohjaa näyttöjä kirjoittamalla ChatGPT:ssä."/>
+<link rel="canonical" href="https://evamedia.fi/demo"/>
+<meta name="theme-color" content="#ffffff"/>
+<meta property="og:type" content="website"/><meta property="og:site_name" content="EVA Studio | Eva Media Oy"/>
+<meta property="og:title" content="Kokeile EVA Studiota – interaktiivinen demo"/><meta property="og:description" content="Muuta hintoja, luo mainos tekoälyllä ja ohjaa ravintolan näyttöjä kirjoittamalla."/>
+<meta property="og:url" content="https://evamedia.fi/demo"/><meta property="og:locale" content="fi_FI"/>
+<meta property="og:image" content="https://evamedia.fi/studio-assets/signage-ravintola.webp"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="icon" href="/favicon.ico?v=2" sizes="48x48"/><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2"/>
+<link rel="preload" href="/studio-assets/BebasNeue-400.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="stylesheet" href="/studio-pages.css?v=4"/>
+<link rel="stylesheet" href="/demo-studio.css?v=1"/>
+</head><body class="product-page demo-page">
+<a class="skip" href="#main">Siirry sisältöön</a>
+<header class="site-header" id="hdr"><a class="brand" href="/digital-signage" aria-label="EVA Studio – etusivu"><img src="/studio-assets/eva-studio-dark.svg" alt="EVA Studio" width="1630" height="550"/></a><nav id="main-nav" aria-label="Päävalikko"><a href="/digital-signage">Digital signage</a><a href="/digitaalinen-ruokalista">Digitaalinen ruokalista</a><a href="/infonaytto">Infonäyttö yritykselle</a><a class="demo-nav-link" href="/demo" aria-current="page">Kokeile demoa</a><a class="header-login" href="https://app.evamedia.fi/studio">Kirjaudu</a><a class="button primary small" href="#yhteys">Pyydä esittely</a></nav><button class="menuBtn" aria-label="Avaa valikko" aria-controls="main-nav" aria-expanded="false"><span></span></button></header>
+<main id="main"><nav class="crumbs wrap" aria-label="Murupolku"><a href="/">Eva Media</a><span aria-hidden="true">/</span><a href="/digital-signage">Digital signage</a><span aria-hidden="true">/</span><span>Demo</span></nav>
+<section class="hero demo-hero wrap" aria-labelledby="page-title"><div class="hero-copy"><p class="eyebrow">EVA Studio · Interaktiivinen demo</p><h1 id="page-title">Kirjoita, mitä haluat. EVA hoitaa näytöt.</h1><p class="intro">Kokeile itse: muuta hintaa, anna tekoälyn tehdä mainos, ajasta aamiainen ja lisää tehosteet. Ravintolan kolme näyttöä päivittyvät heti – animaatioineen.</p><div class="actions"><a class="button primary" href="#ohjaus">Kokeile itse</a><a class="button secondary" href="#yhteys">Pyydä esittely yrityksellesi</a></div><p class="hero-note">Trattoria Luna on keksitty esimerkkiravintola. Demo toimii selaimessa eikä ole yhteydessä oikeisiin näyttöihin.</p></div></section>
+<section class="dband" id="demo" aria-label="Demonäytöt"><div class="wrap">
+  <div class="stage">
+    <div class="tv land" id="tv-sali"><div class="scr"><div class="stg"></div><canvas></canvas><div class="tick"><b id="tkc">18.00</b><span>Tervetuloa Trattoria Lunaan · Kiviuunipizzat joka ilta · Kerää leimoja Leimo-kortilla · Ilmainen Wi-Fi: Luna-Guest · Kysy päivän jälkiruokaa ·</span></div></div>
+      <div class="lbl"><i class="live"></i><b>Sali</b> · 55" vaaka · livenä</div></div>
+    <div class="tv port" id="tv-ikkuna"><div class="scr"><div class="stg"></div><canvas></canvas></div>
+      <div class="lbl"><i class="live"></i><b>Ikkuna</b> · 43" pysty</div></div>
+  </div>
+</div></section>
+
+<section class="dband" aria-label="Ohjaus"><div class="wrap studio">
+  <div class="pan" id="ohjaus">
+    <h2>Ohjaa näyttöjä kirjoittamalla – tai paneelista</h2>
+    <p class="sub">Sama asia hoituu kahdella tavalla. Valitse se, joka tuntuu helpoimmalta.</p>
+    <div class="tabs" role="tablist">
+      <button role="tab" class="gpt" aria-selected="true" data-t="chat">ChatGPT + EVA</button>
+      <button role="tab" aria-selected="false" data-t="menu">Ruokalista</button>
+      <button role="tab" aria-selected="false" data-t="ai">AI-mainos</button>
+      <button role="tab" aria-selected="false" data-t="aj">Ajastus</button>
+      <button role="tab" aria-selected="false" data-t="fx">Tehosteet</button>
+    </div>
+
+    <div role="tabpanel" id="p-chat" class="chat">
+      <div class="msgs" id="msgs" aria-live="polite"></div>
+      <div class="chips" id="chips"></div>
+      <form class="cf" id="cf"><input id="ci" placeholder="Kirjoita, mitä haluat näytöille…" aria-label="Viesti"><button class="btn g">Lähetä</button></form>
+    </div>
+
+    <div role="tabpanel" id="p-menu" hidden>
+      <span class="lab">Näytettävä lista</span>
+      <div class="seg" id="perSeg"></div>
+      <div class="rows" id="menuRows"></div>
+      <p class="hint">Muuta hintaa – Sali- ja Kassa-näyttö siirtyvät ruokalistaan ja korostavat muutoksen.</p>
+    </div>
+
+    <div role="tabpanel" id="p-ai" hidden>
+      <label class="lab" for="aiItem">Tuote</label>
+      <select id="aiItem"></select>
+      <span class="lab">Mainoksen tyyli</span>
+      <div class="seg" id="aiStyle"><button aria-pressed="true" data-v="herkku">Herkullinen</button><button aria-pressed="false" data-v="tarjous">Tarjous -20 %</button><button aria-pressed="false" data-v="minimal">Pelkistetty</button></div>
+      <span class="lab">Mihin näyttöön</span>
+      <div class="seg" id="aiTgt"><button aria-pressed="true" data-v="ikkuna">Ikkuna</button><button aria-pressed="false" data-v="all">Sali + Ikkuna</button></div>
+      <button class="btn" id="aiGo">Luo mainos tekoälyllä</button>
+      <p class="hint">Tekoäly tekee mainoksen omista tuotteistasi: kuva, otsikko, hinta ja animaatio.</p>
+    </div>
+
+    <div role="tabpanel" id="p-aj" hidden>
+      <div class="big" id="ajT">18.00<small>Ilta</small></div>
+      <input type="range" id="ajR" min="420" max="1320" step="15" value="1080" aria-label="Kellonaika">
+      <div class="tl" id="tl"><div style="width:23.3%;background:#e0892f">Aamu 7–10.30</div><div style="width:30%;background:#3f8f3a">Lounas 10.30–15</div><div style="width:46.7%;background:#8c1d2d">Ilta 15–22</div><i class="needle" id="ndl"></i></div>
+      <p class="hint">Vedä kelloa tai toista koko päivä. Näytöt vaihtavat sisältöä itsestään ajastuksen mukaan.</p>
+      <button class="btn o" id="play" style="margin-top:12px">Toista koko päivä</button>
+    </div>
+
+    <div role="tabpanel" id="p-fx" hidden>
+      <span class="lab">Siirtymä diojen välillä</span>
+      <div class="seg" id="trSeg"><button data-v="zoom" aria-pressed="true">Zoom</button><button data-v="slide" aria-pressed="false">Liuku</button><button data-v="flip" aria-pressed="false">3D-kääntö</button><button data-v="wipe" aria-pressed="false">Pyyhkäisy</button><button data-v="fade" aria-pressed="false">Häivytys</button></div>
+      <span class="lab">Tehosteet näytöillä</span>
+      <div class="seg" id="fxSeg"><button data-v="steam" aria-pressed="true">Höyry</button><button data-v="snow" aria-pressed="false">Lumisade</button><button data-v="confetti" aria-pressed="false">Konfetti</button><button data-v="sparkle" aria-pressed="false">Kimallus</button></div>
+      <button class="btn o" id="nextBtn">Näytä seuraava dia</button>
+    </div>
+  </div>
+
+  <aside class="side">
+    <div class="tv land" id="tv-kassa"><div class="scr"><div class="stg"></div><canvas></canvas></div>
+      <div class="lbl"><i class="live"></i><b>Kassa</b> · 32" vaaka</div></div>
+    <div class="pan">
+      <span class="lab">Yksi paneeli, kaikki näytöt</span>
+      <ul class="scrl" style="margin-top:10px">
+        <li><i class="live"></i>Sali<span id="st-sali"></span></li>
+        <li><i class="live"></i>Ikkuna<span id="st-ikkuna"></span></li>
+        <li><i class="live"></i>Kassa<span id="st-kassa"></span></li>
+      </ul>
+    </div>
+  </aside>
+</div></section>
+
+<section class="why" id="miksi"><div class="wrap">
+  <h2>Näyttö, joka tekee enemmän kuin näyttää tekstiä</h2>
+  <div class="feat">
+    <div><b>Liike vetää katseen</b><p>Valmiit siirtymät, liikkuva teksti ja tehosteet – ilman suunnittelijaa.</p></div>
+    <div><b>Hinnat heti näytöllä</b><p>Muuta hinta kerran, ja se päivittyy jokaiseen näyttöön sekunneissa.</p></div>
+    <div><b>Mainos tekoälyllä</b><p>EVA tekee valmiin mainoksen omista tuotteistasi muutamassa sekunnissa.</p></div>
+    <div><b>Ajastus hoitaa rutiinit</b><p>Aamiainen aamulla, lounas päivällä ja tarjoukset illalla – automaattisesti.</p></div>
+    <div><b>ChatGPT:llä kirjoittamalla</b><p>Ei uutta ohjelmaa opeteltavaksi. Kerro, mitä haluat, ja EVA tekee sen.</p></div>
+  </div>
+</div></section>
+<section class="contact-section" id="yhteys"><div class="wrap contact-grid contact-simple"><div><p class="eyebrow">Seuraava askel</p><h2>Haluatko tämän omaan liikkeeseesi?</h2><p>Kerro näyttöjen määrä, käyttökohde ja mitä haluat asiakkaillesi näyttää. Voit lähettää nykyisen menun tai hinnaston sekä kuvan näyttöpaikasta. Käymme läpi juuri sinun yrityksesi sisällöt, nykyiset laitteet ja sopivan palvelupaketin.</p><div class="actions"><a class="button primary" href="mailto:info@evamedia.fi?subject=EVA%20Studio%20-%20esittelypyynt%C3%B6">Pyydä esittely sähköpostilla</a><a class="button secondary" href="https://wa.me/358449734365?text=Hei%21%20Haluaisin%20EVA%20Studion%20esittelyn%20yritykselleni.">Ota yhteyttä WhatsAppilla</a></div></div></div></section>
+</main><footer class="site-footer"><div class="wrap footer-grid"><div class="footer-identity"><a href="/digital-signage"><img src="/studio-assets/eva-studio-dark.svg" alt="EVA Studio" width="1630" height="550"/></a><p>Yrityksesi näytöt.<br/>Yhdessä studiossa.</p></div><div class="footer-links"><h2>Tutustu</h2><nav aria-label="Alatunniste"><a href="/digital-signage">Digital signage</a><a href="/digitaalinen-ruokalista">Digitaalinen ruokalista</a><a href="/infonaytto">Infonäytöt</a><a href="/paketit">Paketit ja hinnat</a><a href="/demo">Kokeile demoa</a><a href="/tietosuoja">Tietosuoja</a></nav></div><div class="footer-contact"><h2>Yhteystiedot</h2><a href="mailto:info@evamedia.fi">info@evamedia.fi</a><a href="tel:+358449734365">+358 44 973 4365</a><p>Kapinakuja 1<br/>04600 Mäntsälä, Suomi</p></div></div><div class="wrap footer-bottom"><span>© Eva Media Oy</span><span>Y-tunnus 3555794-1</span></div></footer>
+<script defer src="/studio-pages.js?v=2"></script><script defer src="/demo-studio.js?v=1"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script><script defer src="/_vercel/insights/script.js"></script>
+</body></html>
