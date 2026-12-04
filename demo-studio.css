@@ -4,6 +4,9 @@
 .demo-page{--mut:var(--muted);--pan:#fff;--acc:var(--blue);--brand:#103c31;--sky:#10a8ff;--bg:#fff}
 .demo-page button,.demo-page input,.demo-page select{font:inherit;font-size:16px;color:inherit}
 .demo-page button{cursor:pointer}
+.demo-page main *{min-width:0}
+.demo-page main{overflow-x:clip}
+.demo-page .btn{color:#fff}.demo-page .btn.o{color:var(--ink)}
 .dband{padding-block:clamp(20px,3vw,40px)}
 .demo-hero{grid-template-columns:1fr;padding-block:40px 24px}
 .demo-hero h1{max-width:14ch}
