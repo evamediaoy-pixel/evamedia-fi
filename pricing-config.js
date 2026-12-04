@@ -1,0 +1,10 @@
+module.exports={
+  order:['personal','business','pro'],
+  plans:{
+    personal:{name:'EVA Start',tagline:'Yksi näyttö. Selkeä alku.',description:'Yhden näytön mainokset, kuvat ja videot ajastuksineen.',lead:'Jatkuva näyttöjulkaisu',features:['schedules','screenShare','video','portrait']},
+    business:{name:'EVA Plus',tagline:'Enemmän näyttöjä. Enemmän sisältöä.',description:'Menut, hinnastot ja kampanjat useammalle näytölle ja omalle tiimillesi.',lead:'Sisällönhallinta usealle näytölle',features:['restaurantMenu','pdfMenu','menuAssistant','evaAi','instagram','meetings']},
+    pro:{name:'EVA Pro',tagline:'Laaja hallinta. Yhdessä studiossa.',description:'Usean näytön kokonaisuus, ChatGPT-ohjaus ja laajemmat julkaisuominaisuudet.',lead:'Laajimmat julkaisuominaisuudet',features:['gptManage','phoneCamera','publicBroadcast','broadcastDesign','broadcastAudio','reservations']}
+  },
+  labels:{studio:'Selainpohjainen EVA Studio',video:'Kuvat ja videot',templates:'Valmiit sisältöpohjat',manualLayout:'Vapaa suunnittelu',branding:'Oma logo ja värit',portrait:'Vaaka- ja pystynäytöt',schedules:'Sisältöjen ajastus',screenShare:'Näytön jakaminen',restaurantMenu:'Digitaaliset menut ja hinnastot',pdfMenu:'PDF-ruokalistat',menuAssistant:'Menun tekoälyavustaja',evaAi:'EVA AI -työkalut',aiVideo:'Tekoälyvideot',instagram:'Instagram-sisällöt',meetings:'Videokokoukset',gptManage:'Näyttöjen ohjaus ChatGPT:llä',phoneCamera:'Puhelimen kamera',publicBroadcast:'Julkiset lähetykset',broadcastDesign:'Lähetysten suunnittelu',broadcastAudio:'Lähetysten ääni',reservations:'Varaukset'},
+  rows:[['Näyttöjulkaisu','publishing'],['Näytöt','maxScreens'],['Käyttäjät','maxUsers'],['Sisältöjen ajastus','schedules'],['Näytön jakaminen','screenShare'],['Menut ja hinnastot','restaurantMenu'],['PDF-ruokalistat','pdfMenu'],['Menun tekoälyavustaja','menuAssistant'],['EVA AI -työkalut','evaAi'],['ChatGPT-ohjaus','gptManage'],['Julkiset lähetykset','publicBroadcast'],['Videokokoukset','meetings'],['Varaukset','reservations'],['Kirjaston sisältöjä','maxCatalog'],['Menun tuotteita','maxProducts'],['Tallennustila','storageMB']]
+};
