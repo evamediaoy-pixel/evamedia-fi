@@ -2,9 +2,10 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://evamedia.fi/</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
   <url><loc>https://evamedia.fi/tietosuoja</loc><lastmod>2026-11-08</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://evamedia.fi/digital-signage</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://evamedia.fi/digitaalinen-ruokalista</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://evamedia.fi/infonaytto</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://evamedia.fi/digital-signage</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://evamedia.fi/digitaalinen-ruokalista</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://evamedia.fi/infonaytto</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://evamedia.fi/paketit</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://evamedia.fi/demo</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://evamedia.fi/digital-signage-opas</loc><lastmod>2026-12-04</lastmod></url>
 </urlset>

@@ -143,6 +143,24 @@
       "dest": "/demo-player.html"
     },
     {
+      "src": "/digital-signage-opas\\.html",
+      "status": 308,
+      "headers": {
+        "Location": "/digital-signage-opas"
+      }
+    },
+    {
+      "src": "/digital-signage-opas/",
+      "status": 308,
+      "headers": {
+        "Location": "/digital-signage-opas"
+      }
+    },
+    {
+      "src": "/digital-signage-opas",
+      "dest": "/digital-signage-opas.html"
+    },
+    {
       "handle": "filesystem"
     },
     {
