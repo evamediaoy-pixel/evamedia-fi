@@ -8,7 +8,7 @@ var nav=document.getElementById('main-nav');
 
 function waUrl(text){return 'https://wa.me/'+WA+(text?'?text='+encodeURIComponent(text):'');}
 function openWa(text){window.open(waUrl(text),'_blank','noopener');}
-function track(name,data){try{window.va&&window.va('event',{name:name,data:data||{}});}catch(e){}}
+function track(name,data){try{window.evaTrack&&window.evaTrack(name,data||{});}catch(e){}}
 
 /* Scroll: progress + header */
 function onScroll(){
@@ -38,12 +38,12 @@ document.addEventListener('click',function(e){if(hdr&&hdr.classList.contains('me
 /* WhatsApp links with prefilled message */
 document.querySelectorAll('a[data-msg]').forEach(function(a){
   a.href=waUrl(a.getAttribute('data-msg'));
-  a.addEventListener('click',function(){track('whatsapp_click',{from:a.closest('section,div')?.id||'link'})});
 });
-document.querySelectorAll('a[href^="tel:"]').forEach(function(a){a.addEventListener('click',function(){track('phone_click')})});
 
 /* Service cards → preselect in quote form */
 var form=document.getElementById('qform');
+var pageService={'autoteippaukset':'Ajoneuvoteippaus','ikkunateippaukset':'Ikkunateippaus','tarrat':'Tarrat','suurkuvatulostus':'Suurkuvatuloste','mainoskyltit':'Kyltti','opasteet':'Kyltti','painopalvelut':'Painopalvelut','graafinen-suunnittelu':'Graafinen suunnittelu','verkkosivut':'Verkkosivut','digitaaliset-mainosnaytot':'EVA Studio -näytöt'}[document.body.dataset.service];
+if(form&&pageService)form.querySelectorAll('input[name="service"]').forEach(function(i){if(i.value===pageService)i.checked=true;});
 document.querySelectorAll('.svc[data-service]').forEach(function(card){
   card.addEventListener('click',function(){
     if(!form)return;
@@ -62,6 +62,8 @@ if(form){
     var services=fd.getAll('service');
     var when=fd.get('when')||'';
     var name=(fd.get('name')||'').trim(),company=(fd.get('company')||'').trim(),msg=(fd.get('msg')||'').trim();
+    var email=(fd.get('email')||'').trim(),phone=(fd.get('phone')||'').trim();
+    if(!form.reportValidity())return;
     if(!services.length&&!msg){
       if(note){note.textContent='Valitse vähintään yksi palvelu tai kirjoita lyhyt kuvaus.';note.classList.add('err');}
       return;
@@ -72,9 +74,14 @@ if(form){
     if(when)lines.push('Aikataulu: '+when);
     if(name)lines.push('Nimi: '+name);
     if(company)lines.push('Yritys: '+company);
+    if(email)lines.push('Sähköposti: '+email);
+    if(phone)lines.push('Puhelin: '+phone);
+    if(new URLSearchParams(location.search).get('utm_campaign')==='google_business_profile')lines.push('Lähde: Google-yritysprofiili');
+    if(new URLSearchParams(location.search).get('test')==='1')lines.unshift('[TESTI – ei asiakastilaus]');
     if(msg){lines.push('');lines.push(msg);}
     var text=lines.join('\n');
-    track('quote_submit',{via:via,services:services.join(',')});
+    track('quote_handoff',{via:via});
+    if(note)note.textContent='Viesti ei ole vielä lähetetty. Lähetä se avautuvassa sovelluksessa. Voit lisätä kuvat ja tiedostot siellä. Jos sovellus ei avaudu, soita 044 973 4365 tai kirjoita info@evamedia.fi.';
     if(via==='mail'){
       location.href='mailto:info@evamedia.fi?subject='+encodeURIComponent('Tarjouspyyntö'+(services.length?' – '+services.join(', '):''))+'&body='+encodeURIComponent(text);
     }else{

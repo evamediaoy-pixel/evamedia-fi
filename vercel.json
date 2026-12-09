@@ -161,6 +161,222 @@
       "dest": "/digital-signage-opas.html"
     },
     {
+      "src": "/autoteippaukset\\.html",
+      "status": 308,
+      "headers": {
+        "Location": "/autoteippaukset"
+      }
+    },
+    {
+      "src": "/autoteippaukset/",
+      "status": 308,
+      "headers": {
+        "Location": "/autoteippaukset"
+      }
+    },
+    {
+      "src": "/autoteippaukset",
+      "dest": "/autoteippaukset.html"
+    },
+    {
+      "src": "/ikkunateippaukset\\.html",
+      "status": 308,
+      "headers": {
+        "Location": "/ikkunateippaukset"
+      }
+    },
+    {
+      "src": "/ikkunateippaukset/",
+      "status": 308,
+      "headers": {
+        "Location": "/ikkunateippaukset"
+      }
+    },
+    {
+      "src": "/ikkunateippaukset",
+      "dest": "/ikkunateippaukset.html"
+    },
+    {
+      "src": "/tarrat\\.html",
+      "status": 308,
+      "headers": {
+        "Location": "/tarrat"
+      }
+    },
+    {
+      "src": "/tarrat/",
+      "status": 308,
+      "headers": {
+        "Location": "/tarrat"
+      }
+    },
+    {
+      "src": "/tarrat",
+      "dest": "/tarrat.html"
+    },
+    {
+      "src": "/suurkuvatulostus\\.html",
+      "status": 308,
+      "headers": {
+        "Location": "/suurkuvatulostus"
+      }
+    },
+    {
+      "src": "/suurkuvatulostus/",
+      "status": 308,
+      "headers": {
+        "Location": "/suurkuvatulostus"
+      }
+    },
+    {
+      "src": "/suurkuvatulostus",
+      "dest": "/suurkuvatulostus.html"
+    },
+    {
+      "src": "/mainoskyltit\\.html",
+      "status": 308,
+      "headers": {
+        "Location": "/mainoskyltit"
+      }
+    },
+    {
+      "src": "/mainoskyltit/",
+      "status": 308,
+      "headers": {
+        "Location": "/mainoskyltit"
+      }
+    },
+    {
+      "src": "/mainoskyltit",
+      "dest": "/mainoskyltit.html"
+    },
+    {
+      "src": "/opasteet\\.html",
+      "status": 308,
+      "headers": {
+        "Location": "/opasteet"
+      }
+    },
+    {
+      "src": "/opasteet/",
+      "status": 308,
+      "headers": {
+        "Location": "/opasteet"
+      }
+    },
+    {
+      "src": "/opasteet",
+      "dest": "/opasteet.html"
+    },
+    {
+      "src": "/painopalvelut\\.html",
+      "status": 308,
+      "headers": {
+        "Location": "/painopalvelut"
+      }
+    },
+    {
+      "src": "/painopalvelut/",
+      "status": 308,
+      "headers": {
+        "Location": "/painopalvelut"
+      }
+    },
+    {
+      "src": "/painopalvelut",
+      "dest": "/painopalvelut.html"
+    },
+    {
+      "src": "/graafinen-suunnittelu\\.html",
+      "status": 308,
+      "headers": {
+        "Location": "/graafinen-suunnittelu"
+      }
+    },
+    {
+      "src": "/graafinen-suunnittelu/",
+      "status": 308,
+      "headers": {
+        "Location": "/graafinen-suunnittelu"
+      }
+    },
+    {
+      "src": "/graafinen-suunnittelu",
+      "dest": "/graafinen-suunnittelu.html"
+    },
+    {
+      "src": "/verkkosivut\\.html",
+      "status": 308,
+      "headers": {
+        "Location": "/verkkosivut"
+      }
+    },
+    {
+      "src": "/verkkosivut/",
+      "status": 308,
+      "headers": {
+        "Location": "/verkkosivut"
+      }
+    },
+    {
+      "src": "/verkkosivut",
+      "dest": "/verkkosivut.html"
+    },
+    {
+      "src": "/digitaaliset-mainosnaytot\\.html",
+      "status": 308,
+      "headers": {
+        "Location": "/digitaaliset-mainosnaytot"
+      }
+    },
+    {
+      "src": "/digitaaliset-mainosnaytot/",
+      "status": 308,
+      "headers": {
+        "Location": "/digitaaliset-mainosnaytot"
+      }
+    },
+    {
+      "src": "/digitaaliset-mainosnaytot",
+      "dest": "/digitaaliset-mainosnaytot.html"
+    },
+    {
+      "src": "/palvelut\\.html",
+      "status": 308,
+      "headers": {
+        "Location": "/palvelut"
+      }
+    },
+    {
+      "src": "/palvelut/",
+      "status": 308,
+      "headers": {
+        "Location": "/palvelut"
+      }
+    },
+    {
+      "src": "/palvelut",
+      "dest": "/palvelut.html"
+    },
+    {
+      "src": "/yhteystiedot\\.html",
+      "status": 308,
+      "headers": {
+        "Location": "/yhteystiedot"
+      }
+    },
+    {
+      "src": "/yhteystiedot/",
+      "status": 308,
+      "headers": {
+        "Location": "/yhteystiedot"
+      }
+    },
+    {
+      "src": "/yhteystiedot",
+      "dest": "/yhteystiedot.html"
+    },
+    {
       "handle": "filesystem"
     },
     {
