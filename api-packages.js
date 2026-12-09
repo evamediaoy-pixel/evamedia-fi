@@ -2,6 +2,10 @@ const TEMPLATE=require('./packages-template.js');
 const CONFIG=require('./pricing-config.js');
 const escape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=new Intl.NumberFormat('fi-FI',{style:'currency',currency:'EUR'});
+function quoteCard(){
+ const q=CONFIG.quote;
+ return `<article class="pricing-card quote-card" id="plan-quote"><p class="plan-audience">${escape(q.tagline)}</p><h2>${escape(q.name)}</h2><p class="plan-description">${escape(q.description)}</p><p class="plan-price"><strong class="quote-price">${escape(q.screens)}</strong></p><p class="plan-per">Hinta vahvistetaan ennen tilausta.</p><a class="button secondary" href="${escape(q.whatsapp)}" target="_blank" rel="noopener noreferrer">Pyydä tarjous WhatsAppissa</a><p class="plan-feature-title">Kaikki ominaisuudet sisältyvät</p><ul><li>Yli 10 näyttöä</li><li>Useita toimipisteitä</li><li><a href="${escape(q.email)}">Tai pyydä tarjous sähköpostilla</a></li></ul></article>`;
+}
 function renderPlans(plans){
  if(!Array.isArray(plans)||plans.length>50)throw Error('Invalid public catalogue');
  const ids=new Set();for(const p of plans){if(!p||typeof p.id!=='string'||ids.has(p.id))throw Error('Invalid plan');ids.add(p.id);}
@@ -16,10 +20,12 @@ function renderPlans(plans){
   const c=CONFIG.plans[p.id],priced=p.monthlyPrice>0;
   const lead=CONFIG.plans[p.id].features.filter(key=>p.features[key]===true);
   const lines=[`${p.maxScreens} ${p.maxScreens===1?'näyttö':'näyttöä'} · ${p.maxUsers} ${p.maxUsers===1?'käyttäjä':'käyttäjää'}`,...lead.map(key=>CONFIG.labels[key])];
+  const yearly=Math.round(p.monthlyPrice*CONFIG.yearlyPaidMonths*100)/100;
   const cost=priced?`<strong>${money.format(p.monthlyPrice)}</strong><span> / kk</span>`:'<strong class="quote-price">Pyydä tarjous</strong>';
+  const year=priced?`<p class="plan-per plan-year">tai ${money.format(yearly)} / vuosi – maksat ${CONFIG.yearlyPaidMonths} kk, käytät 12 kk.</p>`:'';
   const per=priced?`${money.format(p.monthlyPrice/p.maxScreens)} / näyttö / kk, kun käytössä on ${p.maxScreens} ${p.maxScreens===1?'näyttö':'näyttöä'}.`:'Hinta vahvistetaan ennen tilausta.';
-  return `<article class="pricing-card${p.id==='business'?' highlighted':''}" id="plan-${p.id}"><p class="plan-audience">${escape(c.tagline)}</p><h2>${c.name}</h2><p class="plan-description">${escape(c.description)}</p><p class="plan-price">${cost}</p><p class="plan-per">${per}</p><a class="button ${p.id==='business'?'primary':'secondary'}" href="mailto:info@evamedia.fi?subject=${encodeURIComponent(c.name+' – pakettikysely')}">${priced?'Valitse '+c.name:'Kysy '+c.name+' -paketista'}</a><p class="plan-feature-title">${escape(c.lead)}</p><ul>${lines.map(x=>`<li>${escape(x)}</li>`).join('')}</ul><a class="plan-compare-link" href="#vertailu">Katso koko vertailu</a></article>`;
- }).join('');
+  return `<article class="pricing-card${p.id==='business'?' highlighted':''}" id="plan-${p.id}"><p class="plan-audience">${escape(c.tagline)}</p><h2>${c.name}</h2><p class="plan-description">${escape(c.description)}</p><p class="plan-price">${cost}</p><p class="plan-per">${per}</p>${year}<a class="button ${p.id==='business'?'primary':'secondary'}" href="mailto:info@evamedia.fi?subject=${encodeURIComponent(c.name+' – pakettikysely')}">${priced?'Valitse '+c.name:'Kysy '+c.name+' -paketista'}</a><p class="plan-feature-title">${escape(c.lead)}</p><ul>${lines.map(x=>`<li>${escape(x)}</li>`).join('')}</ul><a class="plan-compare-link" href="#vertailu">Katso koko vertailu</a></article>`;
+ }).join('')+quoteCard();
  const columns=[...(free?[free]:[]),...offers];
  const value=(p,key)=>{
   if(key==='publishing')return p.id==='free'?'24 tunnin kokeilu':'Aktiivisella tilauksella';
