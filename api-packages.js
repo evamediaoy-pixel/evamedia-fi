@@ -28,14 +28,14 @@ function renderPlans(plans){
  }).join('')+quoteCard();
  const columns=[...(free?[free]:[]),...offers];
  const value=(p,key)=>{
-  if(key==='publishing')return p.id==='free'?'24 tunnin kokeilu':'Aktiivisella tilauksella';
+  if(key==='publishing')return p.id==='free'?'7 päivän kokeilu':'Aktiivisella tilauksella';
   if(key==='storageMB')return p.storageMB+' Mt';
   if(key==='maxProducts'&&p.features.restaurantMenu!==true)return 'Ei menutoimintoa';
   if(key.startsWith('max'))return p[key];
   return p.features[key]===true?'<span class="feature-yes">Sisältyy</span>':'<span class="feature-no">Ei sisälly</span>';
  };
  const table=`<section class="wrap pricing-comparison" id="vertailu"><div class="comparison-heading"><p class="eyebrow">Näe erot kerralla</p><h2>Mitä pakettiin kuuluu?</h2><p>Suunnittelu ja esikatselu pysyvät käytettävissä. Maksullinen paketti avaa jatkuvan näyttöjulkaisun ja taulukossa mainitut ominaisuudet.</p></div><div class="pricing-table-scroll" role="region" aria-label="Pakettien ominaisuusvertailu" tabindex="0"><table class="pricing-table"><caption>EVA Studio -pakettien sisältö</caption><thead><tr><th scope="col">Ominaisuus</th>${columns.map(p=>`<th scope="col">${p.id==='free'?'EVA Kokeilu':CONFIG.plans[p.id].name}</th>`).join('')}</tr></thead><tbody>${CONFIG.rows.map(([label,key])=>`<tr><th scope="row">${label}</th>${columns.map(p=>`<td>${value(p,key)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="pricing-note">Tekoäly ja ChatGPT-ohjaus edellyttävät niitä tukevia yhteyksiä ja käyttöoikeuksia. Mahdolliset tekoälykrediitit ja ulkoisten palvelujen maksut vahvistetaan erikseen. Näytöt, toistolaitteet ja asennus eivät sisälly ohjelmistopakettiin.</p></section>`;
- const trial=free?`<section class="trial-band wrap" id="kokeilu" aria-labelledby="trial-title"><div class="trial-price"><span>EVA Kokeilu</span><strong>0 €</strong><small>Ei jatkuva näyttötilaus</small></div><div><h2 id="trial-title">Kokeile omalla näytölläsi 24 tuntia.</h2><p>Yksi näyttö, 24 tunnin näyttöjulkaisu. Kun kokeilu päättyy, näyttöjulkaisu pysähtyy. Suunnittelu ja esikatselu pysyvät käytettävissä, ja voit jatkaa julkaisua valitsemalla maksullisen paketin.</p></div><a class="button secondary" href="https://app.evamedia.fi/studio">Aloita maksuton kokeilu</a></section>`:'';
+ const trial=free?`<section class="trial-band wrap" id="kokeilu" aria-labelledby="trial-title"><div class="trial-price"><span>EVA Kokeilu</span><strong>0 €</strong><small>Ei jatkuva näyttötilaus</small></div><div><h2 id="trial-title">Kokeile omalla näytölläsi 7 päivää.</h2><p>Yksi näyttö, 7 päivän näyttöjulkaisu. Kun kokeilu päättyy, näyttöjulkaisu pysähtyy. Suunnittelu ja esikatselu pysyvät käytettävissä, ja voit jatkaa julkaisua valitsemalla maksullisen paketin.</p></div><a class="button secondary" href="https://app.evamedia.fi/studio">Aloita maksuton kokeilu</a></section>`:'';
  return TEMPLATE.replace('<!--TRIAL-->',trial).replace('<!--PLAN_CARDS-->',cards).replace('<!--COMPARISON-->',table);
 }
 async function handler(req,res){
