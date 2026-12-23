@@ -359,3 +359,22 @@ html.lenis,html.lenis body{height:auto}
 .ms-dots i.on{border:0;background:radial-gradient(circle,#fff 0 22%,#ff5a1f 23% 52%,#fff 53% 64%,#ff5a1f 65%)}
 .ms-bar{height:6px;border-radius:6px;background:#efe6dc;overflow:hidden}.ms-bar span{display:block;width:70%;height:100%;background:#ff5a1f}
 @media(max-width:960px){.hcard-leimo{aspect-ratio:auto!important;min-height:0}.ms-dots{grid-template-columns:repeat(5,1fr)}}
+
+/* Official Finnish store badges; each image keeps its original artwork and aspect ratio. */
+.eva-apps{max-width:1080px;margin:48px auto 56px}
+.eva-apps-heading{text-align:left;max-width:680px;margin-bottom:24px}
+.eva-apps-kicker,.eva-app-role{font-size:12px!important;font-weight:650;letter-spacing:.1em;text-transform:uppercase;color:#456256!important}
+.eva-apps-heading h3{font-size:clamp(26px,3vw,38px);line-height:1.15;margin:10px 0 14px}
+.eva-apps-heading>p:last-child{font-size:16px;line-height:1.6;color:#53564f}
+.eva-apps-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.eva-app-card{background:#fff;border:1px solid #dcded6;border-radius:20px;padding:30px;display:flex;flex-direction:column;align-items:flex-start}
+.eva-app-card h4{font-size:28px;letter-spacing:-.03em;line-height:1.2;margin:8px 0 16px}
+.eva-app-card>p{font-size:15px;line-height:1.65;color:#454b43;margin:0 0 16px}
+.eva-app-card .eva-app-platforms{font-size:13px;font-weight:600;color:#33483c;margin-top:auto;padding-top:8px}
+.eva-store-badges{display:flex;align-items:center;flex-wrap:wrap;gap:14px;min-height:62px;padding:6px 0;margin:0 0 14px}
+.eva-store-badge{display:inline-flex;align-items:center;flex:none;border-radius:7px}
+.eva-store-badge img{height:48px;width:auto;max-width:100%;object-fit:contain}
+.eva-store-badge:focus-visible,.eva-app-web:focus-visible{outline:3px solid #16664c;outline-offset:5px}
+.eva-app-web{font-size:13px;line-height:1.6;text-decoration:underline;text-underline-offset:4px;color:#234d39}
+.eva-apps-note{font-size:13px;line-height:1.65;color:#5e6359;margin:20px 0 0;max-width:820px}
+@media(max-width:760px){.eva-apps-grid{grid-template-columns:1fr}.eva-apps{margin:34px auto 40px}.eva-app-card{padding:24px}.eva-store-badges{gap:12px}.eva-store-badge img{height:44px}}
